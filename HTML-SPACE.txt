@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit Capital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: #1a0b12;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      animation: fadeIn 0.35s ease;
+    }
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass {
+      background: rgba(255, 220, 230, 0.10);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 190, 205, 0.20);
+    }
+    .glass-strong {
+      background: rgba(255, 210, 225, 0.13);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 180, 195, 0.25);
+    }
+
+    .btn-peach {
+      background: linear-gradient(to right, #f9a8d4, #fdba74);
+      color: #1c1917;
+      transition: all 0.25s ease;
+    }
+    .btn-peach:active {
+      transform: scale(0.96);
+      box-shadow: 0 0 20px rgba(249, 168, 212, 0.5);
+    }
+
+    .nav-btn {
+      transition: all 0.2s ease;
+    }
+    .nav-btn.active {
+      color: #f9a8d4;
+    }
+    .nav-btn:active {
+      transform: scale(0.9);
+    }
+
+    .card-hover {
+      transition: all 0.25s ease;
+    }
+    .card-hover:active {
+      transform: scale(0.98);
+      border-color: rgba(249, 168, 212, 0.5);
+    }
+
+    /* Different backgrounds */
+    .bg-home {
+      background: linear-gradient(to bottom, rgba(40,10,25,0.75), rgba(30,8,20,0.85)),
+                  url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1600') center/cover fixed;
+    }
+    .bg-portfolio {
+      background: linear-gradient(to bottom, rgba(40,10,30,0.78), rgba(25,5,20,0.88)),
+                  url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1600') center/cover fixed;
+    }
+    .bg-deals {
+      background: linear-gradient(to bottom, rgba(50,15,35,0.75), rgba(30,8,25,0.85)),
+                  url('https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1600') center/cover fixed;
+    }
+    .bg-insights {
+      background: linear-gradient(to bottom, rgba(35,10,40,0.78), rgba(20,5,30,0.88)),
+                  url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1600') center/cover fixed;
+    }
+    .bg-explore {
+      background: linear-gradient(to bottom, rgba(45,12,30,0.75), rgba(25,8,20,0.85)),
+                  url('https://images.unsplash.com/photo-1464802686167-b939a6910659?w=1600') center/cover fixed;
+    }
+    .bg-featured {
+      background: linear-gradient(to bottom, rgba(40,10,25,0.8), rgba(20,5,15,0.9)),
+                  url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600') center/cover fixed;
+    }
+    .bg-early {
+      background: linear-gradient(to bottom, rgba(50,15,40,0.78), rgba(30,8,25,0.88)),
+                  url('https://images.unsplash.com/photo-1543722530-d2c320262f86?w=1600') center/cover fixed;
+    }
+    .bg-menu {
+      background: linear-gradient(to bottom, rgba(30,8,20,0.85), rgba(20,5,15,0.92)),
+                  url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1600') center/cover fixed;
+    }
+  </style>
+</head>
+<body class="text-white">
+
+  <!-- ========== HOME ========== -->
+  <div id="home" class="page active bg-home">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col px-5 pt-6 pb-28">
+      <header class="flex items-center justify-between mb-8">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full border-2 border-pink-300 flex items-center justify-center">
+            <div class="w-3 h-3 rounded-full bg-pink-300"></div>
+          </div>
+          <span class="font-semibold text-lg">Orbit Capital</span>
+        </div>
+        <button onclick="showPage('menu')" class="w-10 h-10 rounded-xl glass flex items-center justify-center card-hover">
+          <i class="fa-solid fa-bars text-pink-100/80"></i>
+        </button>
+      </header>
+
+      <section class="mb-8">
+        <h1 class="text-4xl font-extrabold leading-tight mb-3">
+          Invest<br>Beyond <span class="text-pink-300">Earth</span>
+        </h1>
+        <p class="text-pink-100/70 text-sm leading-relaxed mb-6">
+          Private markets. Space innovation.<br>Out-of-this-world potential.
+        </p>
+        <button onclick="showPage('explore')" class="btn-peach font-semibold px-6 py-3.5 rounded-full flex items-center gap-2 shadow-lg shadow-pink-400/30">
+          Explore Opportunities <i class="fa-solid fa-arrow-right text-sm"></i>
+        </button>
+      </section>
+
+      <section class="grid grid-cols-3 gap-3 mb-6">
+        <div class="glass rounded-2xl p-3 card-hover">
+          <div class="flex items-center gap-1.5 mb-2">
+            <i class="fa-solid fa-chart-line text-pink-300 text-xs"></i>
+            <span class="text-[10px] text-pink-100/60">Portfolio Value</span>
+          </div>
+          <p class="font-bold text-sm">$128,540</p>
+          <p class="text-[10px] text-emerald-300 mt-0.5">+12.48% (30D)</p>
+        </div>
+        <div class="glass rounded-2xl p-3 card-hover">
+          <div class="flex items-center gap-1.5 mb-2">
+            <i class="fa-solid fa-rocket text-pink-300 text-xs"></i>
+            <span class="text-[10px] text-pink-100/60">Space Market</span>
+          </div>
+          <p class="font-bold text-sm">$1.2T</p>
+          <p class="text-[10px] text-emerald-300 mt-0.5">+18.7% (30D)</p>
+        </div>
+        <div class="glass rounded-2xl p-3 card-hover">
+          <div class="flex items-center gap-1.5 mb-2">
+            <i class="fa-solid fa-shield-halved text-pink-300 text-xs"></i>
+            <span class="text-[10px] text-pink-100/60">Risk Profile</span>
+          </div>
+          <p class="font-bold text-sm">Growth</p>
+          <p class="text-[10px] text-pink-100/60 mt-0.5">Moderate-High</p>
+        </div>
+      </section>
+
+      <section class="mb-6">
+        <div onclick="showPage('featured')" class="glass-strong rounded-2xl overflow-hidden card-hover cursor-pointer">
+          <div class="p-4 pb-3">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2 h-2 rounded-full bg-pink-300"></span>
+              <span class="text-[11px] text-pink-100/60 font-medium">FEATURED INVESTMENT</span>
+            </div>
+            <h3 class="text-lg font-bold mb-1">Lunar Horizon Fund</h3>
+            <p class="text-xs text-pink-100/60 mb-4">Infrastructure. Exploration. Returns.</p>
+            <div class="flex justify-between text-xs">
+              <div>
+                <p class="text-pink-100/50 mb-0.5">Target Return</p>
+                <p class="font-semibold text-pink-300">22-28%</p>
+              </div>
+              <div>
+                <p class="text-pink-100/50 mb-0.5">Min. Investment</p>
+                <p class="font-semibold">$50,000</p>
+              </div>
+              <div>
+                <p class="text-pink-100/50 mb-0.5">Horizon</p>
+                <p class="font-semibold">7-10 Years</p>
+              </div>
+            </div>
+          </div>
+          <div class="h-28 relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1a0b12]/90 to-transparent z-10"></div>
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800')] bg-cover bg-center"></div>
+            <div class="absolute bottom-3 right-3 z-20 w-8 h-8 rounded-full glass flex items-center justify-center">
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-pink-100/50">curated for you</span>
+          <button onclick="showPage('viewall')" class="text-xs text-pink-300 flex items-center gap-1">
+            View All <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
+        <div onclick="showPage('early')" class="glass rounded-2xl p-4 flex items-center justify-between card-hover cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-pink-300/15 flex items-center justify-center">
+              <i class="fa-solid fa-layer-group text-pink-300"></i>
+            </div>
+            <div>
+              <p class="font-medium text-sm">Early Stage Access</p>
+              <p class="text-xs text-pink-100/50">handpicked space ventures</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-pink-100/40 text-sm"></i>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ========== PORTFOLIO ========== -->
+  <div id="portfolio" class="page bg-portfolio">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col px-5 pt-6 pb-28">
+      <header class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold">Portfolio</h1>
+        <button onclick="showPage('menu')" class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </header>
+
+      <div class="glass-strong rounded-2xl p-5 mb-5">
+        <p class="text-pink-100/60 text-sm">Total Portfolio Value</p>
+        <p class="text-3xl font-bold mt-1">$128,540</p>
+        <p class="text-emerald-300 text-sm mt-1">+12.48% this month</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="glass rounded-2xl p-4 flex justify-between items-center card-hover">
+          <div>
+            <p class="font-medium">Lunar Horizon Fund</p>
+            <p class="text-xs text-pink-100/50">$50,000 invested</p>
+          </div>
+          <div class="text-right">
+            <p class="font-semibold text-pink-300">+$8,240</p>
+            <p class="text-xs text-emerald-300">+16.5%</p>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4 flex justify-between items-center card-hover">
+          <div>
+            <p class="font-medium">Orbital Data Yield</p>
+            <p class="text-xs text-pink-100/50">$25,000 invested</p>
+          </div>
+          <div class="text-right">
+            <p class="font-semibold text-pink-300">+$3,100</p>
+            <p class="text-xs text-emerald-300">+12.4%</p>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4 flex justify-between items-center card-hover">
+          <div>
+            <p class="font-medium">Starlink Expansion</p>
+            <p class="text-xs text-pink-100/50">$30,000 invested</p>
+          </div>
+          <div class="text-right">
+            <p class="font-semibold text-pink-300">+$4,850</p>
+            <p class="text-xs text-emerald-300">+16.2%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DEALS ========== -->
+  <div id="deals" class="page bg-deals">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col px-5 pt-6 pb-28">
+      <header class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold">Deals</h1>
+        <button onclick="showPage('menu')" class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </header>
+      <p class="text-pink-100/60 text-sm mb-5">Available investment products</p>
+
+      <div class="space-y-4">
+        <div class="glass-strong rounded-2xl p-4 card-hover">
+          <div class="flex justify-between mb-3">
+            <div>
+              <h3 class="font-bold">Lunar Horizon Fund</h3>
+              <p class="text-xs text-pink-100/50">Infrastructure</p>
+            </div>
+            <span class="text-xs bg-pink-300/20 text-pink-300 px-2 py-1 rounded-full">High</span>
+          </div>
+          <div class="flex justify-between text-sm mb-4">
+            <div><p class="text-xs text-pink-100/50">Min</p><p class="font-semibold">$50k</p></div>
+            <div><p class="text-xs text-pink-100/50">Period</p><p class="font-semibold">7-10Y</p></div>
+            <div><p class="text-xs text-pink-100/50">Return</p><p class="font-semibold text-pink-300">22-28%</p></div>
+          </div>
+          <button class="w-full btn-peach font-semibold py-2.5 rounded-full text-sm">Invest Now</button>
+        </div>
+
+        <div class="glass-strong rounded-2xl p-4 card-hover">
+          <div class="flex justify-between mb-3">
+            <div>
+              <h3 class="font-bold">Orbital Data Yield</h3>
+              <p class="text-xs text-pink-100/50">Satellite Data</p>
+            </div>
+            <span class="text-xs bg-pink-300/20 text-pink-300 px-2 py-1 rounded-full">Medium</span>
+          </div>
+          <div class="flex justify-between text-sm mb-4">
+            <div><p class="text-xs text-pink-100/50">Min</p><p class="font-semibold">$15k</p></div>
+            <div><p class="text-xs text-pink-100/50">Period</p><p class="font-semibold">90 Days</p></div>
+            <div><p class="text-xs text-pink-100/50">Return</p><p class="font-semibold text-pink-300">8-11%</p></div>
+          </div>
+          <button class="w-full btn-peach font-semibold py-2.5 rounded-full text-sm">Invest Now</button>
+        </div>
+
+        <div class="glass-strong rounded-2xl p-4 card-hover">
+          <div class="flex justify-between mb-3">
+            <div>
+              <h3 class="font-bold">Starlink Expansion</h3>
+              <p class="text-xs text-pink-100/50">Connectivity</p>
+            </div>
+            <span class="text-xs bg-pink-300/20 text-pink-300 px-2 py-1 rounded-full">Med-High</span>
+          </div>
+          <div class="flex justify-between text-sm mb-4">
+            <div><p class="text-xs text-pink-100/50">Min</p><p class="font-semibold">$25k</p></div>
+            <div><p class="text-xs text-pink-100/50">Period</p><p class="font-semibold">180 Days</p></div>
+            <div><p class="text-xs text-pink-100/50">Return</p><p class="font-semibold text-pink-300">9-13%</p></div>
+          </div>
+          <button class="w-full btn-peach font-semibold py-2.5 rounded-full text-sm">Invest Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== INSIGHTS ========== -->
+  <div id="insights" class="page bg-insights">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col px-5 pt-6 pb-28">
+      <header class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold">Insights</h1>
+        <button onclick="showPage('menu')" class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </header>
+
+      <div class="space-y-4">
+        <div class="glass-strong rounded-2xl overflow-hidden card-hover">
+          <div class="h-36 bg-[url('https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=600')] bg-cover bg-center"></div>
+          <div class="p-4">
+            <p class="text-xs text-pink-300 mb-1">MARKET ANALYSIS</p>
+            <h3 class="font-bold">The Rise of Lunar Economy</h3>
+            <p class="text-xs text-pink-100/60 mt-1">Why infrastructure funds are leading 2026 returns...</p>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4 card-hover">
+          <p class="text-xs text-pink-300 mb-1">RESEARCH</p>
+          <h3 class="font-bold">Satellite Data Yield Strategies</h3>
+          <p class="text-xs text-pink-100/60 mt-1">Short-term opportunities in Earth observation</p>
+        </div>
+        <div class="glass rounded-2xl p-4 card-hover">
+          <p class="text-xs text-pink-300 mb-1">NEWS</p>
+          <h3 class="font-bold">New Launch Cadence Report</h3>
+          <p class="text-xs text-pink-100/60 mt-1">Q3 2026 launch statistics and pricing impact</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== EXPLORE ========== -->
+  <div id="explore" class="page bg-explore">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col px-5 pt-6 pb-28">
+      <header class="flex items-center gap-4 mb-6">
+        <button onclick="showPage('home')" class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="text-2xl font-bold">Explore</h1>
+      </header>
+      <p class="text-pink-100/60 text-sm mb-6">Discover curated space investment opportunities</p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div onclick="showPage('deals')" class="glass-strong rounded-2xl p-4 card-hover cursor-pointer">
+          <i class="fa-solid fa-rocket text-pink-300 text-xl mb-3"></i>
+          <p class="font-semibold">Launch Funds</p>
+          <p class="text-xs text-pink-100/50 mt-1">12 opportunities</p>
+        </div>
+        <div onclick="showPage('deals')" class="glass-strong rounded-2xl p-4 card-hover cursor-pointer">
+          <i class="fa-solid fa-satellite text-pink-300 text-xl mb-3"></i>
+          <p class="font-semibold">Satellites</p>
+          <p class="text-xs text-pink-100/50 mt-1">8 opportunities</p>
+        </div>
+        <div onclick="showPage('deals')" class="glass-strong rounded-2xl p-4 card-hover cursor-pointer">
+          <i class="fa-solid fa-moon text-pink-300 text-xl mb-3"></i>
+          <p class="font-semibold">Lunar</p>
+          <p class="text-xs text-pink-100/50 mt-1">5 opportunities</p>
+        </div>
+        <div onclick="showPage('deals')" class="glass-strong rounded-2xl p-4 card-hover cursor-pointer">
+          <i class="fa-solid fa-database text-pink-300 text-xl mb-3"></i>
+          <p class="font-semibold">Space Data</p>
+          <p class="text-xs text-pink-100/50 mt-1">9 opportunities</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FEATURED ========== -->
+  <div id="featured" class="page bg-featured">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col px-5 pt-6 pb-28">
+      <header class="flex items-center gap-4 mb-6">
+        <button onclick="showPage('home')" class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="text-xl font-bold">Lunar Horizon Fund</h1>
+      </header>
+
+      <div class="h-48 rounded-2xl overflow-hidden mb-5 relative">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800')] bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+      </div>
+
+      <div class="glass-strong rounded-2xl p-5 mb-5">
+        <div class="flex justify-between mb-4">
+          <div>
+            <p class="text-xs text-pink-100/50">Target Return</p>
+            <p class="text-xl font-bold text-pink-300">22-28%</p>
+          </div>
+          <div>
+            <p class="text-xs text-pink-100/50">Min. Investment</p>
+            <p class="text-xl font-bold">$50,000</p>
+          </div>
+        </div>
+        <div class="flex justify-between">
+          <div>
+            <p class="text-xs text-pink-100/50">Period</p>
+            <p class="font-semibold">7-10 Years</p>
+          </div>
+          <div>
+            <p class="text-xs text-pink-100/50">Risk</p>
+            <p class="font-semibold text-pink-300">High</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-sm text-pink-100/70 mb-6 leading-relaxed">
+        Long-term growth fund focused on lunar infrastructure, habitats, and resource utilization. Designed for investors seeking exposure to the emerging lunar economy.
+      </p>
+
+         <button class="w-full btn-peach font-semibold py-3.5 rounded-full">Invest Now</button>
+    </div>
+  </div>
+
+  <!-- ========== EARLY STAGE ========== -->
+  <div id="early" class="page bg-early">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col px-5 pt-6 pb-28">
+      <header class="flex items-center gap-4 mb-6">
+        <button onclick="showPage('home')" class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="text-xl font-bold">Early Stage Access</h1>
+      </header>
+      <p class="text-pink-100/60 text-sm mb-6">Handpicked space ventures still in early funding rounds</p>
+
+      <div class="space-y-3">
+        <div class="glass rounded-2xl p-4 card-hover">
+          <p class="font-medium">Astra Robotics Seed</p>
+          <p class="text-xs text-pink-100/50 mt-1">Min $10,000 • 24 months</p>
+        </div>
+        <div class="glass rounded-2xl p-4 card-hover">
+          <p class="font-medium">Orbital Fabrication Co.</p>
+          <p class="text-xs text-pink-100/50 mt-1">Min $25,000 • 36 months</p>
+        </div>
+        <div class="glass rounded-2xl p-4 card-hover">
+          <p class="font-medium">Lunar Propellant Systems</p>
+          <p class="text-xs text-pink-100/50 mt-1">Min $15,000 • 30 months</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== VIEW ALL ========== -->
+  <div id="viewall" class="page bg-deals">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col px-5 pt-6 pb-28">
+      <header class="flex items-center gap-4 mb-6">
+        <button onclick="showPage('home')" class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1 class="text-xl font-bold">All Opportunities</h1>
+      </header>
+      <p class="text-pink-100/60 text-sm mb-5">Complete list of curated deals</p>
+      <button onclick="showPage('deals')" class="w-full glass-strong rounded-2xl p-4 text-left card-hover">
+        View full Deals page →
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== MENU ========== -->
+  <div id="menu" class="page bg-menu">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col px-5 pt-6 pb-28">
+      <header class="flex items-center justify-between mb-10">
+        <h1 class="text-2xl font-bold">Menu</h1>
+        <button onclick="showPage('home')" class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+
+      <div class="space-y-2">
+        <button onclick="showPage('home')" class="w-full glass rounded-2xl p-4 text-left flex items-center gap-4 card-hover">
+          <i class="fa-solid fa-house text-pink-300"></i> Home
+        </button>
+        <button onclick="showPage('portfolio')" class="w-full glass rounded-2xl p-4 text-left flex items-center gap-4 card-hover">
+          <i class="fa-solid fa-chart-pie text-pink-300"></i> Portfolio
+        </button>
+        <button onclick="showPage('deals')" class="w-full glass rounded-2xl p-4 text-left flex items-center gap-4 card-hover">
+          <i class="fa-solid fa-rocket text-pink-300"></i> Deals
+        </button>
+        <button onclick="showPage('insights')" class="w-full glass rounded-2xl p-4 text-left flex items-center gap-4 card-hover">
+          <i class="fa-solid fa-chart-simple text-pink-300"></i> Insights
+        </button>
+        <button onclick="showPage('explore')" class="w-full glass rounded-2xl p-4 text-left flex items-center gap-4 card-hover">
+          <i class="fa-solid fa-compass text-pink-300"></i> Explore
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto glass-strong border-t border-pink-200/15 px-6 py-3 flex justify-between items-center z-50">
+    <button onclick="showPage('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-pink-300">
+      <i class="fa-solid fa-house text-lg"></i>
+      <span class="text-[10px] font-medium">Home</span>
+    </button>
+    <button onclick="showPage('portfolio')" id="nav-portfolio" class="nav-btn flex flex-col items-center gap-1 text-pink-100/50">
+      <i class="fa-solid fa-chart-pie text-lg"></i>
+      <span class="text-[10px]">Portfolio</span>
+    </button>
+    <button onclick="showPage('deals')" id="nav-deals" class="nav-btn flex flex-col items-center gap-1 text-pink-100/50">
+      <i class="fa-solid fa-rocket text-lg"></i>
+      <span class="text-[10px]">Deals</span>
+    </button>
+    <button onclick="showPage('insights')" id="nav-insights" class="nav-btn flex flex-col items-center gap-1 text-pink-100/50">
+      <i class="fa-solid fa-chart-simple text-lg"></i>
+      <span class="text-[10px]">Insights</span>
+    </button>
+  </nav>
+
+  <script>
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      
+      // Show selected page
+      document.getElementById(pageId).classList.add('active');
+
+      // Update bottom nav active state
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-pink-300');
+        btn.classList.add('text-pink-100/50');
+      });
+
+      const navMap = {
+        home: 'nav-home',
+        portfolio: 'nav-portfolio',
+        deals: 'nav-deals',
+        insights: 'nav-insights'
+      };
+
+      if (navMap[pageId]) {
+        const activeNav = document.getElementById(navMap[pageId]);
+        activeNav.classList.remove('text-pink-100/50');
+        activeNav.classList.add('text-pink-300');
+      }
+
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
